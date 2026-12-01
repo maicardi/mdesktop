@@ -5168,6 +5168,10 @@ void HistoryWidget::loadMessages() {
 	if (!_history || _preloadRequest) {
 		return;
 	}
+	if (_history->peer->isSecretChat()) {
+		// The complete history is local. Never query messages.getHistory.
+		return;
+	}
 
 	if (_history->isEmpty() && _migrated && _migrated->isEmpty()) {
 		return firstLoadMessages();
@@ -5258,6 +5262,9 @@ bool HistoryWidget::historyLoadedAtBottom() const {
 
 void HistoryWidget::loadMessagesDown() {
 	if (!_history || _preloadDownRequest) {
+		return;
+	}
+	if (_history->peer->isSecretChat()) {
 		return;
 	}
 

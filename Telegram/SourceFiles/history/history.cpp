@@ -178,6 +178,12 @@ History::History(not_null<Data::Session*> owner, PeerId peerId)
 			_outboxReadBefore = std::numeric_limits<MsgId>::max();
 		}
 	}
+	if (peer->isSecretChat()) {
+		// Secret chats have no cloud-backed history. Their entire history
+		// is assembled from locally stored and newly decrypted messages.
+		// Keep the local slice open at both ends from the start.
+		_loadedAtTop = _loadedAtBottom = true;
+	}
 	updateCommunityRegistration();
 }
 

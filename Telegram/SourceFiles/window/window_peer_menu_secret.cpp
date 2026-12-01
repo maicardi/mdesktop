@@ -229,10 +229,12 @@ object_ptr<Ui::BoxContent> PrepareNewSecretChatBox(
 
 		void rowClicked(not_null<PeerListRow*> row) override {
 			const auto user = row->peer()->asUser();
-			_window->hideLayer();
 			if (!user || _window->showFrozenError()) {
 				return;
 			}
+			// Closing the layer destroys this controller. Do not access _window
+			// (or row) after hideLayer(); retain only the selected user.
+			_window->hideLayer();
 			user->session().api().encryptedChats().create(user);
 		}
 
